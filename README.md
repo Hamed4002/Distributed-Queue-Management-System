@@ -74,7 +74,7 @@ The core domain consists of the following concepts:
 | **Customer**       | A person requesting and receiving a service through the queue management system.                                                                                          |
 | **Service Log**    | A record of a completed service interaction, including information required to measure service duration and system performance.                                           |
 
-The detailed relationships, business rules, actors, roles, and system behaviors are defined in the accompanying documents (`business-rules.md`, `functional-requirements.md`, `actors.md`, and others).
+The detailed relationships, business rules, actors, roles, and system behaviors are defined in the documents under [`docs/requirements`](docs/requirements) and modeled in the diagrams under [`docs/diagrams`](docs/diagrams) (see [Project Documentation](#project-documentation)).
 
 ---
 
@@ -199,6 +199,7 @@ The exact permissions, access rules, resource ownership, and authorization polic
 - **Administrative Management** — Support branch-level and global administration with clearly separated responsibilities.
 - **Account Provisioning** — Create staff accounts with temporary passwords that must be changed at first login.
 - **Statistics & Reporting** — Provide queue, traffic, and waiting-time statistics.
+- **Role-Based Web Client** — A single web client that opens the panel matching the user's role.
 
 # Technical Highlights
 
@@ -206,3 +207,35 @@ The exact permissions, access rules, resource ownership, and authorization polic
 - **API Documentation** — Document the system APIs using Swagger/OpenAPI.
 - **Containerized Infrastructure** — Run services such as PostgreSQL and Redis using Docker.
 - **Code Quality** — Maintain clean and consistent code using C#, .NET analyzers, and `dotnet format`.
+
+# Project Documentation
+
+## Requirements (`docs/requirements`)
+
+| Document                                                                             | Content                                        |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| [`actors.md`](docs/requirements/actors.md)                                           | System actors and their goals                  |
+| [`system-processes.md`](docs/requirements/system-processes.md)                       | System processes and workflows                 |
+| [`process-input-output.md`](docs/requirements/process-input-output.md)               | Inputs and outputs of each process             |
+| [`business-rules.md`](docs/requirements/business-rules.md)                           | Business rules and domain constraints          |
+| [`functional-requirements.md`](docs/requirements/functional-requirements.md)         | Functional requirements                        |
+| [`non-functional-requirements.md`](docs/requirements/non-functional-requirements.md) | Quality attributes and operational constraints |
+| [`technical-requirements.md`](docs/requirements/technical-requirements.md)           | Technologies and technical constraints         |
+
+## Diagrams (`docs/diagrams`)
+
+The diagrams are Visual Paradigm project files (`.vpp`).
+
+| Type          | File                                                                          | Content                                       |
+| ------------- | ----------------------------------------------------------------------------- | --------------------------------------------- |
+| Use case      | [`system-use-cases.vpp`](docs/diagrams/use-case/system-use-cases.vpp)         | Actors and system use cases                   |
+| Activity      | [`customer-ticket-flow.vpp`](docs/diagrams/activity/customer-ticket-flow.vpp) | Login, registration and ticket issuance       |
+| State machine | [`ticket-lifecycle.vpp`](docs/diagrams/state/ticket-lifecycle.vpp)            | Ticket lifecycle                              |
+| Sequence      | [`issue-ticket.vpp`](docs/diagrams/sequence/issue-ticket.vpp)                 | Concurrent ticket issuance                    |
+| Sequence      | [`call-next-customer.vpp`](docs/diagrams/sequence/call-next-customer.vpp)     | Calling a customer and real-time notification |
+| Sequence      | [`deactivate-counter.vpp`](docs/diagrams/sequence/deactivate-counter.vpp)     | Counter deactivation                          |
+| Sequence      | [`record-no-show.vpp`](docs/diagrams/sequence/record-no-show.vpp)             | Recording a no-show                           |
+| ERD           | [`erd.vpp`](docs/diagrams/erd/erd.vpp)                                        | Database schema                               |
+| Class         | [`domain-classes.vpp`](docs/diagrams/class/domain-classes.vpp)                | Domain classes                                |
+| Component     | [`system-component.vpp`](docs/diagrams/component/system-component.vpp)        | Backend modules and interfaces                |
+| Deployment    | [`system-deployment.vpp`](docs/diagrams/deployment/system-deployment.vpp)     | Docker-based deployment                       |
